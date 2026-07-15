@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --electric-blue: #2457f5;
+  --coral-red: #f14f45;
+  --ice-white: #f5f7fa;
+  --pure-white: #ffffff;
+  --ink-black: #111111;
+  --cool-grey: #d9dde5;
+  --soft-lavender: #ddd8ff;
+
+  --background: var(--ice-white);
+  --foreground: var(--ink-black);
+  --muted: rgba(17, 17, 17, 0.58);
+  --muted-strong: rgba(17, 17, 17, 0.72);
+  --border: var(--cool-grey);
+  --border-strong: rgba(17, 17, 17, 0.16);
 }
 
 @theme inline {
+  --color-electric-blue: var(--electric-blue);
+  --color-coral-red: var(--coral-red);
+  --color-ice-white: var(--ice-white);
+  --color-pure-white: var(--pure-white);
+  --color-ink-black: var(--ink-black);
+  --color-cool-grey: var(--cool-grey);
+  --color-soft-lavender: var(--soft-lavender);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--electric-blue);
+  color: var(--pure-white);
+}
+
+.font-heading {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid var(--electric-blue);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Uppercase, tracked label used for eyebrows, campaign codes, and tags. */
+.label-tag {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 400ms ease-out both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: reveal-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Short animated underline used for nav links and inline CTAs. */
+.underline-hover {
+  position: relative;
+  text-decoration: none;
+}
+.underline-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: currentColor;
+  transition: transform 220ms ease;
+}
+.underline-hover:hover::after,
+.underline-hover[data-active="true"]::after {
+  transform: scaleX(1);
 }
